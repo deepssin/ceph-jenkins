@@ -1,0 +1,114 @@
+Started by user admin
+Checking out git https://github.com/deepssin/ceph-jenkins.git into /var/jenkins_home/workspace/tentacle-teuthology-runner-ci@script/2f310c201b87e855594b040aae6bbe6742707dd80925c247852129f83ebcacae to read jobs/pipelines/teuthology_runner_ci/Jenkinsfile
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository https://github.com/deepssin/ceph-jenkins.git
+ > git init /var/jenkins_home/workspace/tentacle-teuthology-runner-ci@script/2f310c201b87e855594b040aae6bbe6742707dd80925c247852129f83ebcacae # timeout=10
+Fetching upstream changes from https://github.com/deepssin/ceph-jenkins.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/deepssin/ceph-jenkins.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url https://github.com/deepssin/ceph-jenkins.git # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git rev-parse origin/teuthology-cronjobs^{commit} # timeout=10
+Checking out Revision 8a72872709ed4f9eef55e68932cadf457dda477a (origin/teuthology-cronjobs)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 8a72872709ed4f9eef55e68932cadf457dda477a # timeout=10
+Commit message: "Refactor teuthology suite pipeline naming and script layout"
+First time build. Skipping changelog.
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on teuthology-node in /home/ubuntu/workspace/tentacle-teuthology-runner-ci
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] ansiColor
+[Pipeline] {
+[2026-04-08T10:58:10.880Z] 
+[Pipeline] stage
+[Pipeline] { (Checkout Code)
+[Pipeline] dir
+[2026-04-08T10:58:10.992Z] Running in /home/ubuntu/workspace/tentacle-teuthology-runner-ci/1
+[Pipeline] {
+[Pipeline] checkout
+[2026-04-08T10:58:11.052Z] The recommended git tool is: NONE
+[2026-04-08T10:58:11.077Z] No credentials specified
+[2026-04-08T10:58:11.079Z] Cloning the remote Git repository
+[2026-04-08T10:58:11.355Z] Avoid second fetch
+[2026-04-08T10:58:11.363Z] Checking out Revision 8a72872709ed4f9eef55e68932cadf457dda477a (origin/teuthology-cronjobs)
+[2026-04-08T10:58:11.391Z] Commit message: "Refactor teuthology suite pipeline naming and script layout"
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Run Teuthology Tests)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (SMOKE)
+[Pipeline] dir
+[2026-04-08T10:58:11.601Z] Running in /home/ubuntu/workspace/tentacle-teuthology-runner-ci/1
+[Pipeline] {
+[Pipeline] sh
+[2026-04-08T10:58:11.646Z] WARNING: Unknown parameter(s) found for class type 'org.jenkinsci.plugins.workflow.steps.durable_task.ShellStep': shell
+[2026-04-08T10:58:19.732Z] Cloning repository https://github.com/deepssin/ceph-jenkins.git
+[2026-04-08T10:58:19.732Z]  > git init /home/ubuntu/workspace/tentacle-teuthology-runner-ci/1 # timeout=10
+[2026-04-08T10:58:19.744Z] Fetching upstream changes from https://github.com/deepssin/ceph-jenkins.git
+[2026-04-08T10:58:19.745Z]  > git --version # timeout=10
+[2026-04-08T10:58:19.748Z]  > git --version # 'git version 2.34.1'
+[2026-04-08T10:58:19.749Z]  > git fetch --tags --force --progress -- https://github.com/deepssin/ceph-jenkins.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-04-08T10:58:19.989Z]  > git config remote.origin.url https://github.com/deepssin/ceph-jenkins.git # timeout=10
+[2026-04-08T10:58:19.994Z]  > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-04-08T10:58:20.005Z]  > git rev-parse origin/teuthology-cronjobs^{commit} # timeout=10
+[2026-04-08T10:58:20.013Z]  > git config core.sparsecheckout # timeout=10
+[2026-04-08T10:58:20.017Z]  > git checkout -f 8a72872709ed4f9eef55e68932cadf457dda477a # timeout=10
+[2026-04-08T10:58:11.942Z] + chmod +x /home/ubuntu/workspace/tentacle-teuthology-runner-ci/1/jobs/pipelines/teuthology_runner_ci/teuthology-runner.sh
+[2026-04-08T10:58:11.942Z] + . /home/ubuntu/workspace/tentacle-teuthology-runner-ci/1/jobs/pipelines/teuthology_runner_ci/teuthology-runner.sh
+[2026-04-08T10:58:11.942Z] + set -eux
+[2026-04-08T10:58:11.942Z] + echo Running the teuthology runner ...
+[2026-04-08T10:58:11.942Z] Running the teuthology runner ...
+[2026-04-08T10:58:11.942Z] + echo Ceph Branch: tentacle
+[2026-04-08T10:58:11.942Z] Ceph Branch: tentacle
+[2026-04-08T10:58:11.942Z] + echo Runner parameters: --branch tentacle  --suite smoke
+[2026-04-08T10:58:11.942Z] Runner parameters: --branch tentacle  --suite smoke
+[2026-04-08T10:58:11.942Z] + export TEUTHOLOGY_RUN_NAME=teuthology-run-tentacle-1
+[2026-04-08T10:58:11.942Z] + chmod +x /home/ubuntu/workspace/tentacle-teuthology-runner-ci/1/jobs/pipelines/teuthology_runner_ci/teuthology-waiter.sh
+[2026-04-08T10:58:11.942Z] + /home/ubuntu/workspace/tentacle-teuthology-runner-ci/1/jobs/pipelines/teuthology_runner_ci/teuthology-waiter.sh
+[2026-04-08T10:58:11.942Z] + echo 'Waiting for the teuthology runner to complete ...'
+[2026-04-08T10:58:11.942Z] Waiting for the teuthology runner to complete ...
+[2026-04-08T10:58:11.942Z] + echo 'Teuthology run name: teuthology-run-tentacle-1'
+[2026-04-08T10:58:11.942Z] Teuthology run name: teuthology-run-tentacle-1
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] echo
+[2026-04-08T10:58:12.037Z] Skipping suite RGW as it is not selected ...
+[Pipeline] echo
+[2026-04-08T10:58:12.061Z] Skipping suite CEPHFS as it is not selected ...
+[Pipeline] echo
+[2026-04-08T10:58:12.085Z] Skipping suite RBD as it is not selected ...
+[Pipeline] echo
+[2026-04-08T10:58:12.108Z] Skipping suite ISCSI as it is not selected ...
+[Pipeline] echo
+[2026-04-08T10:58:12.128Z] Skipping suite NFS as it is not selected ...
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[2026-04-08T10:58:12.194Z] 
+[Pipeline] // ansiColor
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
