@@ -26,13 +26,13 @@ pipeline {
         
         stage('Run Smoke Suite') {
             steps {
-                dir('jobs/pipelines/daily_smoke') {
+                dir('jobs/pipelines/teuthology_suite') {
                     script {
                         def branch = params.BRANCH ?: 'main'
                         def cloudType = params.CLOUD_TYPE ?: 'openstack'
                         echo "Starting smoke suite for branch '${branch}' (cloud: ${cloudType})..."
                         def exitCode = sh(
-                            script: "LOG_FILE='${env.LOG_FILE}' PLATFORM='${params.PLATFORM}' ARCH='${params.ARCH}' CLOUD_TYPE='${cloudType}' bash run_smoke_for_branch.sh '${branch}'",
+                            script: "LOG_FILE='${env.LOG_FILE}' PLATFORM='${params.PLATFORM}' ARCH='${params.ARCH}' CLOUD_TYPE='${cloudType}' bash run_suite_for_branch.sh '${branch}'",
                             returnStatus: true
                         )
                         if (exitCode == 0) {

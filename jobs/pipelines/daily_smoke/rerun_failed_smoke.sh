@@ -178,7 +178,7 @@ do_rerun_for_run() {
   fi
   cat "$suite_output" >> "$LOG_FILE"
 
-  # Portable extraction of run name (grep -oP is GNU-only; match run_smoke_for_branch.sh)
+  # Portable extraction of run name (grep -oP is GNU-only; match run_suite_for_branch.sh)
   local pattern="Job scheduled with name "
   local rerun_name=""
   if [[ -f "$suite_output" ]]; then

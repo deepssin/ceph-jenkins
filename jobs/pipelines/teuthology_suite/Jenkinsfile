@@ -1,0 +1,77 @@
+pipeline {
+    agent { label 'teuthology-agent' }
+
+    options {
+        timestamps()
+        timeout(time: 12, unit: 'HOURS')
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+    }
+
+    environment {
+        SCRIPT_DIR = '/home/ubuntu/teuthology'
+        VIRTUALENV_PATH = '/home/ubuntu/teuthology/virtualenv'
+        OVERRIDE_YAML = '/home/ubuntu/override.yaml'
+        LOG_DIR = '/data/scheduler/logs'
+    }
+
+    stages {
+        stage('Validate Environment') {
+            steps {
+                script {
+                    if (!fileExists(env.SCRIPT_DIR)) {
+                        error("Teuthology directory is missing: ${env.SCRIPT_DIR}")
+                    }
+
+                    if (!fileExists(env.LOG_DIR)) {
+                        sh "mkdir -p '${env.LOG_DIR}'"
+                    } else {
+                        echo "Log directory already exists: ${env.LOG_DIR}"
+                    }
+
+                    env.LOG_FILE = "${env.LOG_DIR}/teuthology-suite-${new Date().format('yyyyMMdd-HHmmss')}.log"
+                    sh "touch '${env.LOG_FILE}'"
+                    echo "Log file: ${env.LOG_FILE}"
+                }
+            }
+        }
+
+        stage('Run Teuthology Suite') {
+            steps {
+                dir('jobs/pipelines/teuthology_suite') {
+                    script {
+                        def branch = params.CEPH_BRANCH ?: 'main'
+                        def suiteName = (params.SUITE_NAME ?: '').trim()
+                        def distroList = params.DISTRO_LIST ?: 'ubuntu-jammy-default,centos-9-default'
+                        def archList = params.ARCH_LIST ?: 'x86_64'
+                        def cloudType = params.CLOUD_TYPE ?: 'openstack'
+                        def priority = params.PRIORITY ?: '50'
+                        if (!suiteName) {
+                            error("SUITE_NAME must be set and non-empty")
+                        }
+
+                        echo "Starting suite '${suiteName}' for branch '${branch}'"
+                        def exitCode = sh(
+                            script: "LOG_FILE='${env.LOG_FILE}' SUITE_NAME='${suiteName}' PLATFORM='${distroList}' ARCH='${archList}' CLOUD_TYPE='${cloudType}' PRIORITY='${priority}' bash run_suite_for_branch.sh '${branch}'",
+                            returnStatus: true
+                        )
+                        if (exitCode != 0) {
+                            error("Suite '${suiteName}' for '${branch}' failed with exit code ${exitCode}")
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            script {
+                if (env.LOG_FILE && fileExists(env.LOG_FILE)) {
+                    echo "Log file available at ${env.LOG_FILE}"
+                } else {
+                    echo "No log file found to upload"
+                }
+            }
+        }
+    }
+}
