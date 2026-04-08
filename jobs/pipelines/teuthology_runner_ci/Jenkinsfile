@@ -29,8 +29,9 @@ def runTeuthologyStage(stageConfig) {
 
             // Run the teuthology runner and waiter scripts
             sh script: """
-                chmod +x ${TEUTHOLOGY_RUNNER_SCRIPT} && . ${TEUTHOLOGY_RUNNER_SCRIPT}
-                chmod +x ${TEUTHOLOGY_WAITER_SCRIPT} && ${TEUTHOLOGY_WAITER_SCRIPT}
+                chmod +x ${TEUTHOLOGY_RUNNER_SCRIPT} ${TEUTHOLOGY_WAITER_SCRIPT}
+                bash ${TEUTHOLOGY_RUNNER_SCRIPT}
+                bash ${TEUTHOLOGY_WAITER_SCRIPT}
             """
         }
     }
