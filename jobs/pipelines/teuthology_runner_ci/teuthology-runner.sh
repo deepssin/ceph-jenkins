@@ -116,4 +116,7 @@ if [[ -z "${run_name}" ]]; then
 fi
 
 export TEUTHOLOGY_RUN_NAME="${run_name}"
+RUN_NAME_FILE="${WORKSPACE}/teuthology_run_name.txt"
+printf '%s\n' "${TEUTHOLOGY_RUN_NAME}" > "${RUN_NAME_FILE}"
+echo "Wrote run name to ${RUN_NAME_FILE}"
 echo "Teuthology run name: ${TEUTHOLOGY_RUN_NAME}"

@@ -3,7 +3,6 @@ set -euo pipefail
 
 echo "Waiting for the teuthology runner to complete ..."
 
-: "${TEUTHOLOGY_RUN_NAME:?TEUTHOLOGY_RUN_NAME must be set}"
 : "${TEUTHOLOGY_DIR:?TEUTHOLOGY_DIR must be set}"
 
 VIRTUALENV_PATH="${VIRTUALENV_PATH:-${TEUTHOLOGY_DIR}/virtualenv}"
@@ -12,6 +11,14 @@ if [[ ! -x "${WAIT_BIN}" ]]; then
   echo "ERROR: teuthology-wait not found: ${WAIT_BIN}" >&2
   exit 1
 fi
+
+if [[ -z "${TEUTHOLOGY_RUN_NAME:-}" ]]; then
+  RUN_NAME_FILE="${WORKSPACE}/teuthology_run_name.txt"
+  if [[ -f "${RUN_NAME_FILE}" ]]; then
+    TEUTHOLOGY_RUN_NAME="$(tr -d '\r\n' < "${RUN_NAME_FILE}")"
+  fi
+fi
+: "${TEUTHOLOGY_RUN_NAME:?TEUTHOLOGY_RUN_NAME must be set}"
 
 echo "Teuthology run name: ${TEUTHOLOGY_RUN_NAME}"
 
